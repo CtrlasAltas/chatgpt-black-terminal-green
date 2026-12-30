@@ -4,6 +4,12 @@ A pure-black, muted terminal-green **ChatGPT userstyle** for the **Stylus** brow
 
 **Current version:** 2.0 Beta 1 (`2.0.0-beta.1`) · **License:** GPL-3.0-only
 
+## Theme showcase
+
+![Illustrative showcase of Black Terminal Green conversations, controls, settings, and palette](assets/black-terminal-green-showcase.png)
+
+*Illustrative mockup based on the theme's palette and tested interface states, not a live screenshot. Some accents are brighter than the actual stylesheet; the sample controls and conversation are fictional.*
+
 ## Install with Stylus
 
 [**Install Black Terminal Green from GitHub**](https://raw.githubusercontent.com/CtrlasAltas/chatgpt-black-terminal-green/main/chatgpt-black-terminal-green.user.css) · [**View on UserStyles.world**](https://userstyles.world/style/32331/chatgpt-black-terminal-green)
