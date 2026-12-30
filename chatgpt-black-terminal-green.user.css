@@ -1,0 +1,569 @@
+/* ==UserStyle==
+@name           ChatGPT - Black Terminal Green
+@namespace      https://github.com/CtrlasAltas/chatgpt-black-terminal-green
+@version        2.0.0-beta.1
+@description    Pure black and muted terminal-green theme for ChatGPT, designed for Stylus on Firefox.
+@author         CtrlasAltas
+@homepageURL    https://github.com/CtrlasAltas/chatgpt-black-terminal-green
+@supportURL     https://github.com/CtrlasAltas/chatgpt-black-terminal-green/issues
+@updateURL      https://raw.githubusercontent.com/CtrlasAltas/chatgpt-black-terminal-green/main/chatgpt-black-terminal-green.user.css
+@license        GPL-3.0-only
+@preprocessor   default
+==/UserStyle== */
+
+/* Copyright (C) 2026 CtrlasAltas. SPDX-License-Identifier: GPL-3.0-only */
+
+@-moz-document domain("chatgpt.com"), domain("chat.openai.com") {
+    /*
+    ======================================================================
+     CHATGPT — BLACK TERMINAL GREEN
+     Version: 2.0 Beta 1 | 2026-12-30
+     Foundation rebuilt for the signed-in Firefox ChatGPT interface.
+     Based on native CSS audit v1.0 and styled focused audits v1.1–v1.3.
+     Focused audits: v1.1–v1.3, up to 45 readable stylesheets / 27,278 CSS rules.
+     Stylus UserCSS: scoped to chatgpt.com and chat.openai.com.
+     Use ChatGPT native Dark mode. Keep other ChatGPT styles disabled.
+    ======================================================================
+    */
+
+    /* 01 — THEME PALETTE
+       The four original colors are unchanged. The additional shades are
+       derived from those colors for interactive states, links and focus.
+       Change only these variables to customize the theme. */
+    :root {
+        --btg-black: #000000;
+        --btg-bubble: #000F00;
+        --btg-border: #25452c;
+        --btg-text: #456f4d;
+
+        --btg-muted: color-mix(in srgb, var(--btg-text) 65%, var(--btg-border));
+        --btg-border-subtle: color-mix(in srgb, var(--btg-border) 68%, var(--btg-black));
+        --btg-hover: color-mix(in srgb, var(--btg-border) 45%, var(--btg-black));
+        --btg-selected: color-mix(in srgb, var(--btg-border) 72%, var(--btg-black));
+        --btg-accent: var(--btg-text);
+        --btg-solid: color-mix(in srgb, var(--btg-text) 80%, white);
+        --btg-solid-hover: color-mix(in srgb, var(--btg-text) 68%, white);
+        --btg-solid-active: var(--btg-text);
+        --btg-link: var(--btg-solid);
+        --btg-link-hover: var(--btg-solid-hover);
+        --btg-focus: var(--btg-solid);
+        --btg-action-icon: color-mix(in srgb, var(--btg-text) 48%, white);
+    }
+
+    /* 02 — NATIVE THEME TOKENS
+       The current interface uses html.chatgpt-theme[data-theme="dark"].
+       A declaration's !important protects that token at the matching
+       theme root; component-local overrides are handled later where known.
+       No universal descendant color rules, no raw chart or status palettes. */
+    :root,
+    .chatgpt-theme,
+    [data-theme="dark"],
+    .dark {
+        /* Surfaces and shell */
+        --color-surface: var(--btg-black) !important;
+        --color-surface-canvas: var(--btg-black) !important;
+        --color-surface-secondary: var(--btg-black) !important;
+        --color-surface-tertiary: var(--btg-bubble) !important;
+        --color-surface-elevated: var(--btg-black) !important;
+        --color-surface-elevated-secondary: var(--btg-bubble) !important;
+        --app-color-background-surface: var(--btg-black) !important;
+        --app-color-background-surface-under: var(--btg-black) !important;
+        --app-color-background-editor-opaque: var(--btg-black) !important;
+        --app-color-background-application-menu: var(--btg-black) !important;
+        --chat-background-color: var(--btg-black) !important;
+        --smoothing-background-color: var(--btg-black) !important;
+        --avatar-group-cutout-color: var(--btg-black) !important;
+
+        /* Primary, secondary and tertiary foreground */
+        --color-text: var(--btg-text) !important;
+        --color-text-primary: var(--btg-text) !important;
+        --color-text-secondary: var(--btg-text) !important;
+        --color-text-tertiary: var(--btg-text) !important;
+        --color-text-prose: var(--btg-text) !important;
+        --color-text-emphasis: var(--btg-text) !important;
+        --app-color-foreground-application-menu: var(--btg-text) !important;
+        /* Alpha 2: current app-shell text and neutral Codex icon/description tokens. */
+        --app-color-text-foreground: var(--btg-text) !important;
+        --color-codex-description: var(--btg-text) !important;
+        --color-codex-icon: var(--btg-text) !important;
+        --color-text-disabled: var(--btg-muted) !important;
+        --color-text-inverse: var(--btg-black) !important;
+        --color-text-on-accent: var(--btg-black) !important;
+        --color-accent: var(--btg-accent) !important;
+        --color-text-accent: var(--btg-link) !important;
+        --color-text-accent-hover: var(--btg-link-hover) !important;
+        --color-unread: var(--btg-accent) !important;
+        --link-primary-text-color: var(--btg-link) !important;
+        --link-primary-text-color-hover: var(--btg-link-hover) !important;
+
+        /* Borders and focus */
+        --color-border: var(--btg-border) !important;
+        --color-border-strong: var(--btg-border) !important;
+        --color-border-subtle: var(--btg-border-subtle) !important;
+        --color-border-disabled: var(--btg-border-subtle) !important;
+        --app-color-border-application-menu-separator: var(--btg-border) !important;
+        --color-ring: var(--btg-focus) !important;
+        --color-ring-accent: var(--btg-focus) !important;
+        --color-ring-primary: var(--btg-focus) !important;
+        --color-ring-primary-ghost: var(--btg-focus) !important;
+        --color-ring-primary-outline: var(--btg-focus) !important;
+        --color-ring-primary-soft: var(--btg-focus) !important;
+        --color-ring-primary-solid: var(--btg-focus) !important;
+        --color-ring-secondary: var(--btg-focus) !important;
+        --color-ring-secondary-ghost: var(--btg-focus) !important;
+        --color-ring-secondary-outline: var(--btg-focus) !important;
+        --color-ring-secondary-soft: var(--btg-focus) !important;
+        --color-ring-secondary-solid: var(--btg-focus) !important;
+
+        /* Native neutral/accent button states (semantic warning and status palettes untouched) */
+        --color-background-primary-ghost-active: var(--btg-selected) !important;
+        --color-background-primary-ghost-hover: var(--btg-hover) !important;
+        --color-background-primary-outline-active: var(--btg-selected) !important;
+        --color-background-primary-outline-hover: var(--btg-hover) !important;
+        --color-background-primary-soft: var(--btg-bubble) !important;
+        --color-background-primary-soft-active: var(--btg-selected) !important;
+        --color-background-primary-soft-alpha: var(--btg-bubble) !important;
+        --color-background-primary-soft-alpha-active: var(--btg-selected) !important;
+        --color-background-primary-soft-alpha-hover: var(--btg-hover) !important;
+        --color-background-primary-soft-alt: var(--btg-bubble) !important;
+        --color-background-primary-soft-hover: var(--btg-hover) !important;
+        --color-background-primary-solid: var(--btg-solid) !important;
+        --color-background-primary-solid-active: var(--btg-solid-active) !important;
+        --color-background-primary-solid-hover: var(--btg-solid-hover) !important;
+        --color-background-primary-surface: var(--btg-bubble) !important;
+        --color-border-primary-outline: var(--btg-border) !important;
+        --color-border-primary-outline-hover: var(--btg-focus) !important;
+        --color-border-primary-soft-alt: var(--btg-border-subtle) !important;
+        --color-border-primary-surface: var(--btg-border-subtle) !important;
+        --color-text-primary-ghost: var(--btg-text) !important;
+        --color-text-primary-ghost-hover: var(--btg-text) !important;
+        --color-text-primary-outline: var(--btg-text) !important;
+        --color-text-primary-outline-hover: var(--btg-text) !important;
+        --color-text-primary-soft: var(--btg-text) !important;
+        --color-text-primary-soft-alt: var(--btg-text) !important;
+        --color-text-primary-solid: var(--btg-black) !important;
+        --color-text-primary-surface: var(--btg-text) !important;
+        --color-background-secondary-ghost-active: var(--btg-selected) !important;
+        --color-background-secondary-ghost-hover: var(--btg-hover) !important;
+        --color-background-secondary-outline-active: var(--btg-selected) !important;
+        --color-background-secondary-outline-hover: var(--btg-hover) !important;
+        --color-background-secondary-soft: var(--btg-bubble) !important;
+        --color-background-secondary-soft-active: var(--btg-selected) !important;
+        --color-background-secondary-soft-alpha: var(--btg-bubble) !important;
+        --color-background-secondary-soft-alpha-active: var(--btg-selected) !important;
+        --color-background-secondary-soft-alpha-hover: var(--btg-hover) !important;
+        --color-background-secondary-soft-alt: var(--btg-bubble) !important;
+        --color-background-secondary-soft-hover: var(--btg-hover) !important;
+        --color-background-secondary-solid: var(--btg-bubble) !important;
+        --color-background-secondary-solid-active: var(--btg-selected) !important;
+        --color-background-secondary-solid-hover: var(--btg-hover) !important;
+        --color-border-secondary-outline: var(--btg-border) !important;
+        --color-border-secondary-outline-hover: var(--btg-focus) !important;
+        --color-border-secondary-soft-alt: var(--btg-border-subtle) !important;
+        --color-text-secondary-ghost: var(--btg-text) !important;
+        --color-text-secondary-ghost-hover: var(--btg-text) !important;
+        --color-text-secondary-outline: var(--btg-text) !important;
+        --color-text-secondary-outline-hover: var(--btg-text) !important;
+        --color-text-secondary-soft: var(--btg-text) !important;
+        --color-text-secondary-soft-alt: var(--btg-text) !important;
+        --color-text-secondary-solid: var(--btg-text) !important;
+        --color-background-accent-ghost-active: var(--btg-selected) !important;
+        --color-background-accent-ghost-hover: var(--btg-hover) !important;
+        --color-background-accent-outline-active: var(--btg-selected) !important;
+        --color-background-accent-outline-hover: var(--btg-hover) !important;
+        --color-background-accent-soft-alpha: var(--btg-bubble) !important;
+        --color-background-accent-soft-alpha-active: var(--btg-selected) !important;
+        --color-background-accent-soft-alpha-hover: var(--btg-hover) !important;
+        --color-background-accent-soft-alt: var(--btg-bubble) !important;
+        --color-background-accent-solid: var(--btg-solid) !important;
+        --color-background-accent-solid-active: var(--btg-solid-active) !important;
+        --color-background-accent-solid-hover: var(--btg-solid-hover) !important;
+        --color-border-accent-outline: var(--btg-border) !important;
+        --color-border-accent-outline-hover: var(--btg-focus) !important;
+        --color-border-accent-soft-alt: var(--btg-border-subtle) !important;
+        --color-text-accent-ghost: var(--btg-text) !important;
+        --color-text-accent-ghost-hover: var(--btg-text) !important;
+        --color-text-accent-outline: var(--btg-text) !important;
+        --color-text-accent-outline-hover: var(--btg-text) !important;
+        --color-text-accent-soft: var(--btg-text) !important;
+        --color-text-accent-soft-alt: var(--btg-text) !important;
+        --color-text-accent-solid: var(--btg-black) !important;
+        --color-background-neutral-soft-alpha: var(--btg-bubble) !important;
+        --color-background-neutral-solid: var(--btg-solid) !important;
+        --color-background-neutral-solid-hover: var(--btg-solid-hover) !important;
+        --color-text-neutral-solid: var(--btg-black) !important;
+        --color-background-disabled: var(--btg-bubble) !important;
+
+        /* Composer, messages, code and editor */
+        --composer-background-color: var(--btg-black) !important;
+        /* Alpha 2: true composer surface and native outline shadow. */
+        --color-background-composer-surface: var(--btg-black) !important;
+        --elevation-composer: inset 0 0 0 1px var(--btg-border) !important;
+        --elevation-composer-dark: inset 0 0 0 1px var(--btg-border) !important;
+        --user-message-background-color: var(--btg-bubble) !important;
+        --user-message-text-color: var(--btg-text) !important;
+        /* Alpha 5: actual modern user-message color tokens from v1.3. */
+        --color-background-user-message: var(--btg-bubble) !important;
+        --color-text-user-message: var(--btg-text) !important;
+        --codeblock-background-color: var(--btg-black) !important;
+        --button-surface-border-color: var(--btg-border) !important;
+        --color-token-editor-find-match-background: var(--btg-selected) !important;
+
+        /* Menus, dialogs and tooltips */
+        --menu-background-color: var(--btg-black) !important;
+        --menu-item-background-color: var(--btg-hover) !important;
+        --menu-separator-background-color: var(--btg-border) !important;
+        --menu-box-shadow: inset 0 0 0 .5px var(--btg-border), 0 8px 16px -4px #00000066 !important;
+        --menu-ring: 0 0 0 .5px var(--btg-border) !important;
+        --menu-stroke: inset 0 0 0 .5px var(--btg-border) !important;
+        --tooltip-background-color: var(--btg-bubble) !important;
+        --tooltip-text-color: var(--btg-text) !important;
+        --tooltip-border-color: var(--btg-border) !important;
+        --tooltip-shortcut-background-color: var(--btg-selected) !important;
+        --dialog-backdrop-fade-shadow: 0 8px 16px #00000059, 0 2px 8px #00000033, inset 0 0 0 1px var(--btg-border) !important;
+        --modal-backdrop-fade-shadow: 0 8px 16px #00000059, 0 2px 8px #00000033, inset 0 0 0 1px var(--btg-border) !important;
+
+        /* Input fields, selection controls and settings */
+        --input-text-color: var(--btg-text) !important;
+        --input-placeholder-text-color: var(--btg-muted) !important;
+        --input-outline-border-color: var(--btg-border) !important;
+        --input-outline-border-color-hover: var(--btg-text) !important;
+        --input-outline-border-color-focus: var(--btg-focus) !important;
+        --input-soft-background-color: var(--btg-bubble) !important;
+        --input-soft-border-color-focus: var(--btg-focus) !important;
+        --checkbox-checked-background-color: var(--btg-solid) !important;
+        --checkbox-checked-mark-color: var(--btg-black) !important;
+        --radio-group-indicator-background-color: var(--btg-solid) !important;
+        --radio-group-indicator-border-color: var(--btg-border) !important;
+        --radio-group-indicator-border-color-hover: var(--btg-focus) !important;
+        --radio-group-indicator-hole-background-color: var(--btg-black) !important;
+        --switch-track-color: var(--btg-border) !important;
+        --switch-track-color-hover: var(--btg-selected) !important;
+        --switch-track-color-checked: var(--btg-solid) !important;
+        --switch-track-color-checked-disabled: var(--btg-muted) !important;
+        --switch-track-color-disabled: var(--btg-bubble) !important;
+        --switch-thumb-color: var(--btg-link) !important;
+        --switch-thumb-color-checked: var(--btg-black) !important;
+        --switch-thumb-color-disabled: var(--btg-muted) !important;
+        --slider-range-color: var(--btg-solid) !important;
+        --slider-track-color: var(--btg-border) !important;
+        --segmented-control-background: var(--btg-black) !important;
+        --segmented-control-thumb-background: var(--btg-selected) !important;
+        --segmented-control-option-highlight-background-color: var(--btg-hover) !important;
+
+        /* Native compatibility aliases (observed declarations) */
+        --color-token-bg-fog: var(--btg-bubble) !important;
+        --color-token-bg-primary: var(--btg-black) !important;
+        --color-token-bg-secondary: var(--btg-black) !important;
+        --color-token-bg-tertiary: var(--btg-bubble) !important;
+        --color-token-border: var(--btg-border) !important;
+        --color-token-border-default: var(--btg-border) !important;
+        --color-token-border-heavy: var(--btg-border) !important;
+        --color-token-border-light: var(--btg-border-subtle) !important;
+        --color-token-description-foreground: var(--btg-text) !important;
+        --color-token-diff-surface: var(--btg-bubble) !important;
+        --color-token-dropdown-background: var(--btg-black) !important;
+        --color-token-dropdown-foreground: var(--btg-text) !important;
+        --color-token-focus-border: var(--btg-focus) !important;
+        --color-token-foreground: var(--btg-text) !important;
+        --color-token-input-border: var(--btg-border) !important;
+        --color-token-interactive-bg-secondary-hover: var(--btg-hover) !important;
+        --color-token-interactive-bg-secondary-selected: var(--btg-selected) !important;
+        --color-token-interactive-border-focus: var(--btg-focus) !important;
+        --color-token-list-hover-background: var(--btg-hover) !important;
+        --color-token-main-surface-primary: var(--btg-black) !important;
+        --color-token-side-bar-background: var(--btg-black) !important;
+        --color-token-text-code-block-background: var(--btg-bubble) !important;
+        --color-token-text-primary: var(--btg-text) !important;
+        --color-token-text-secondary: var(--btg-text) !important;
+        --color-token-text-tertiary: var(--btg-text) !important;
+        --color-token-scrollbar-slider-active-background: var(--btg-solid) !important;
+        --color-token-scrollbar-slider-background: var(--btg-border) !important;
+        --color-token-scrollbar-slider-hover-background: var(--btg-text) !important;
+        --scrollbar-color: var(--btg-border) !important;
+
+        /* Legacy aliases found in native CSS (fallback for old surfaces) */
+        --bg-primary: var(--btg-black) !important;
+        --bg-secondary: var(--btg-black) !important;
+        --bg-tertiary: var(--btg-bubble) !important;
+        --bg-elevated-primary: var(--btg-black) !important;
+        --bg-elevated-secondary: var(--btg-bubble) !important;
+        --main-surface-primary: var(--btg-black) !important;
+        --main-surface-secondary: var(--btg-black) !important;
+        --border-default: var(--btg-border) !important;
+        --border-heavy: var(--btg-border) !important;
+        --border-light: var(--btg-border-subtle) !important;
+        --text-primary: var(--btg-text) !important;
+        --text-secondary: var(--btg-text) !important;
+        --text-tertiary: var(--btg-text) !important;
+
+    }
+
+    /* 03 — APP SHELL
+       Preserve transparent headers and layout. Avoid forcing all nav,
+       aside, header or footer elements to have an opaque fill. */
+    html {
+        color-scheme: dark !important;
+        background-color: var(--btg-black) !important;
+        color: var(--btg-text) !important;
+        scrollbar-color: var(--btg-border) var(--btg-black) !important;
+    }
+    body,
+    #root,
+    #__next {
+        background-color: var(--btg-black) !important;
+    }
+    body {
+        color: var(--btg-text) !important;
+    }
+
+    /* Alpha 2: the actual foreground utility and browser-specific variant
+       redefine these tokens locally, so the theme root alone is insufficient. */
+    .sidebar-foreground,
+    .sidebar-navigation,
+    [class~="browser:sidebar-foreground"] {
+        --app-color-text-foreground: var(--btg-text) !important;
+        --color-text-emphasis: var(--btg-text) !important;
+        --color-text: var(--btg-text) !important;
+        --color-text-primary-ghost: var(--btg-text) !important;
+        --color-text-primary-ghost-hover: var(--btg-text) !important;
+        --color-text-secondary-ghost-hover: var(--btg-text) !important;
+    }
+    main.bg-surface {
+        border-left-color: var(--btg-border-subtle) !important;
+    }
+    .sidebar-item[aria-current="page"],
+    .sidebar-item[aria-selected="true"],
+    .sidebar-item[data-selected="true"] {
+        background-color: var(--btg-selected) !important;
+        --app-color-text-foreground: var(--btg-action-icon) !important;
+        --color-text-emphasis: var(--btg-action-icon) !important;
+        --color-text: var(--btg-action-icon) !important;
+        --color-text-primary-ghost: var(--btg-action-icon) !important;
+        --color-text-primary-ghost-hover: var(--btg-action-icon) !important;
+        --color-text-secondary-ghost-hover: var(--btg-action-icon) !important;
+    }
+    /* Keep the selected row clearly readable, including the browser variant.
+       A brighter shade of the same green replaces the original white label. */
+    .sidebar-item:is([aria-current="page"],[aria-selected="true"],[data-selected="true"]) :is(.sidebar-foreground,.text-default,[class~="browser:sidebar-foreground"],[class~="browser:text-default"]) {
+        --color-text: var(--btg-action-icon) !important;
+        --color-text-emphasis: var(--btg-action-icon) !important;
+        color: var(--btg-action-icon) !important;
+    }
+    .sidebar-item:not([aria-current="page"]):not([aria-selected="true"]):not([data-selected="true"]):hover {
+        background-color: var(--btg-hover) !important;
+    }
+
+    /* 04 — MESSAGE BUBBLES
+       The report found three .bg-user-message.text-user-message elements.
+       Target the bubble directly, not its children, attachments or layout.
+       The older selector is a fallback only for the explicit bubble class. */
+    .bg-user-message,
+    [data-message-author-role="user"] .user-message-bubble {
+        --user-message-background-color: var(--btg-bubble) !important;
+        --user-message-text-color: var(--btg-text) !important;
+        --color-background-user-message: var(--btg-bubble) !important;
+        --color-text-user-message: var(--btg-text) !important;
+        background-color: var(--btg-bubble) !important;
+        color: var(--btg-text) !important;
+    }
+
+    /* 05 — COMPOSER
+       Alpha 2: the grey panel comes from the component-local layout fill
+       and background tokens. The audit verified data-composer-surface-variant
+       and data-composer-dark on the real surface. Target these attributes,
+       not short generated classes or unrelated form containers. */
+    [role="presentation"][data-composer-surface-variant],
+    [role="presentation"][data-composer-dark] {
+        --composer-layout-surface-background: var(--btg-black) !important;
+        --composer-layout-surface-fill: var(--btg-black) !important;
+        --composer-layout-surface-shadow: inset 0 0 0 1px var(--btg-border) !important;
+    }
+    /* Input stays transparent inside the native composer surface. */
+    form:has(.ProseMirror) .ProseMirror,
+    form:has(.ProseMirror) textarea,
+    #prompt-textarea,
+    #mobile-composer-prompt {
+        color: var(--btg-text) !important;
+        caret-color: var(--btg-text) !important;
+    }
+    form:has(.ProseMirror) textarea::placeholder,
+    #mobile-composer-prompt::placeholder,
+    #prompt-textarea::placeholder {
+        color: var(--btg-muted) !important;
+    }
+    /* Tiptap / ProseMirror placeholder fallbacks; no generated classes. */
+    form:has(.ProseMirror) .ProseMirror [data-placeholder]::before,
+    form:has(.ProseMirror) .ProseMirror p.placeholder::before,
+    form:has(.ProseMirror) .ProseMirror p.is-empty::before {
+        color: var(--btg-muted) !important;
+    }
+    /* Voice button observed in the audit: bg-composer-primary.
+       Other composer actions are fallbacks to be verified in later states. */
+    :is(button.bg-composer-primary,
+             button[aria-label="Start Voice"],
+             button[aria-label="Send message"],
+             button[aria-label="Stop generating"],
+             #composer-submit-button,
+             button[data-testid="send-button"],
+             button.composer-submit-btn,
+             .composer-submit-button-color) {
+        background-color: var(--btg-border) !important;
+        color: var(--btg-action-icon) !important;
+        border-color: var(--btg-border) !important;
+    }
+    :is(button.bg-composer-primary,
+             button[aria-label="Start Voice"],
+             button[aria-label="Send message"],
+             button[aria-label="Stop generating"],
+             #composer-submit-button,
+             button[data-testid="send-button"],
+             button.composer-submit-btn,
+             .composer-submit-button-color):not(:disabled):not([aria-disabled="true"]):hover {
+        background-color: var(--btg-solid) !important;
+        color: var(--btg-black) !important;
+        border-color: var(--btg-solid) !important;
+    }
+    :is(button.bg-composer-primary,
+             button[aria-label="Start Voice"],
+             button[aria-label="Send message"],
+             button[aria-label="Stop generating"],
+             #composer-submit-button,
+             button[data-testid="send-button"],
+             button.composer-submit-btn,
+             .composer-submit-button-color):is(:disabled,[aria-disabled="true"]) {
+        background-color: var(--btg-bubble) !important;
+        color: var(--btg-muted) !important;
+        border-color: var(--btg-border-subtle) !important;
+    }
+    /* No forced SVG fills/strokes; native icon geometry and opacity remain. */
+
+    /* 06 — ATTACHMENT AND SUGGESTION MENU
+       The actual + menu uses a native elevated surface plus a stable
+       suggestion-menu border utility, not an ARIA menu role.
+       Change only this surface, rather than all elevated panels. */
+    .bg-surface-elevated-secondary[class*="--suggestion-menu-border-width"] {
+        --color-surface-elevated-secondary: var(--btg-black) !important;
+        --color-codex-description: var(--btg-text) !important;
+        --color-codex-icon: var(--btg-text) !important;
+        border-color: var(--btg-border) !important;
+    }
+
+    /* 07 — NATIVE MENUS AND EFFORT CONTROL
+       Alpha 3: the effort menu uses the native 90% elevated-surface
+       utility, while its filled slider and accent label use raw blue
+       tokens. Restrict changes to this menu; never remap raw palette
+       tokens globally, as that would recolor charts and semantic content. */
+    [role="menu"][class~="bg-surface-elevated-secondary/90"],
+    [role="menu"].bg-surface-elevated-secondary {
+        --color-surface-elevated-secondary: var(--btg-black) !important;
+        background-color: var(--btg-black) !important;
+    }
+
+    /* The focused report found one role=slider inside the effort menu.
+       Blue-400 controls the fill; blue-100/600 control the accent label.
+       White supplies the filled tick marks via a color-mix declaration. */
+    [role="menu"]:has([role="slider"]) {
+        --blue-400: var(--btg-text) !important;
+        --blue-100: var(--btg-link) !important;
+        --blue-600: var(--btg-text) !important;
+        --white: var(--btg-action-icon) !important;
+    }
+
+    /* The native thumb is a two-level span within the role=slider element.
+       Match the verified structure instead of its generated class.
+       Do not alter position, dimensions, pointer events or keyboard handling. */
+    [role="menuitem"] [role="slider"] > span > span {
+        background-color: var(--btg-action-icon) !important;
+        color: var(--btg-black) !important;
+    }
+
+    /* 08 — INLINE CODE & CONVERSATION CONTENT
+       The native codeblock token covers fenced code. Only inline code
+       requires a targeted surface override in the observed interface.
+       Never recolor every assistant descendant: syntax, charts, cards,
+       warnings, badges and attached files must retain their own colors. */
+    main code:not(pre code) {
+        background-color: var(--btg-bubble) !important;
+    }
+    main hr {
+        border-color: var(--btg-border) !important;
+    }
+
+    /* 09 — NATIVE NEUTRAL PROGRESS METERS (Firefox)
+       Alpha 4: both Usage meters are native <progress> elements. The
+       focused audit found a #E6E6E6 host background (unfilled track)
+       and the already-green ::-moz-progress-bar neutral-solid fill.
+       Limit the correction to the verified neutral progress utility;
+       do not change values, widths, height, animations, or semantic
+       progress bars that use a different color. Appearance:none lets
+       Firefox paint the author-supplied track and fill. */
+    progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"] {
+        appearance: none !important;
+        background-color: var(--btg-border) !important;
+    }
+    progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"]::-moz-progress-bar {
+        background-color: var(--btg-solid) !important;
+    }
+
+    /* 10 — INTERACTIVE CHECKBOXES
+       Alpha 5: the focused audit confirmed button[role=checkbox] with
+       aria-checked and data-state. The checked background uses the raw
+       --gray-900 token (#ededed), bypassing the native checkbox tokens
+       already themed above. Unchecked and hovered borders were grey.
+       Target the accessible control state rather than a generated class.
+       The original checkmark artwork, animation, focus and sizing remain. */
+    button[role="checkbox"][aria-checked="false"] {
+        border-color: var(--btg-text) !important;
+    }
+    button[role="checkbox"][aria-checked="false"]:not(:disabled):not([aria-disabled="true"]):hover {
+        border-color: var(--btg-solid) !important;
+    }
+    button[role="checkbox"]:is([aria-checked="true"], [aria-checked="mixed"]) {
+        background-color: var(--btg-solid) !important;
+        border-color: var(--btg-solid) !important;
+    }
+
+    /* 11 — OUTLINED DROPDOWN TRIGGERS
+       Beta 1: the Appearance high-contrast dropdown uses a distinct
+       native button style (bg-surface-card, text-button-outline and
+       border-button-outline). The v1.3 report confirmed the local
+       background, text and hover tokens, with white text and a grey
+       open-state background. Remap only the verified menu-trigger
+       variant, not all cards or buttons. The menu, chevron, keyboard
+       focus, disabled state and accessibility setting remain native. */
+    button[aria-haspopup="menu"].bg-surface-card.text-button-outline.border-button-outline {
+        --color-surface-card: var(--btg-black) !important;
+        --color-text-button-outline: var(--btg-text) !important;
+        --color-background-button-outline-hover: var(--btg-hover) !important;
+        border-color: var(--btg-border) !important;
+    }
+
+    /* 12 — INTERACTION AND SCROLLING
+       Keep native focus outlines. Native colors and appearance of error,
+       caution, success and discovery controls have not been overwritten. */
+    ::selection {
+        background-color: var(--btg-solid) !important;
+        color: var(--btg-black) !important;
+    }
+    html :where([role="dialog"], [role="menu"], [role="listbox"], textarea, pre, .ProseMirror) {
+        scrollbar-color: var(--btg-border) var(--btg-black) !important;
+    }
+
+    /*
+     BETA 1 TEST: Appearance high-contrast menu trigger (closed, hovered
+     and open). Its expanded menu was already correct. v1.3 verified the
+     exact native utility combination and three newly targeted tokens.
+     Alpha 5 checkbox and formatted-message corrections passed user review.
+     Alpha 4 Usage bars and effort slider passed user testing.
+     Search, tooltips, summary panel, editing, code blocks, tables and
+     attachments passed visual inspection. Browser-owned number-input
+     spinner controls are intentionally preserved to retain increment/decrement.
+     Color-mode previews, actual color swatches, semantic colors, plugin
+     logos, file artwork and media are preserved.
+     Beta release; not a claim of exhaustive UI coverage. Actual Library
+     view, conversation context/rename menus, further dialogs and future
+     ChatGPT interface updates still warrant testing.
+     Do not copy opaque/generator-specific CSS classes.
+    */
+}
