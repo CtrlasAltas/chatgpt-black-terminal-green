@@ -6,7 +6,9 @@ A pure-black, muted terminal-green **ChatGPT userstyle** for the **Stylus** brow
 
 ## Install with Stylus
 
-[**Install Black Terminal Green**](https://raw.githubusercontent.com/CtrlasAltas/chatgpt-black-terminal-green/main/chatgpt-black-terminal-green.user.css)
+[**Install Black Terminal Green from GitHub**](https://raw.githubusercontent.com/CtrlasAltas/chatgpt-black-terminal-green/main/chatgpt-black-terminal-green.user.css) · [**View on UserStyles.world**](https://userstyles.world/style/32331/chatgpt-black-terminal-green)
+
+The [UserStyles.world installation](https://userstyles.world/api/style/32331.user.css) is also available and automatically mirrors source updates from this repository. Install from either source, not both.
 
 1. Install [Stylus for Firefox](https://addons.mozilla.org/firefox/addon/styl-us/).
 2. Open the installation link above and confirm the style in Stylus.
