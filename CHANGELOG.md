@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-beta.2 — 2026-12-30
+
+- Fix white unfilled progress-meter tracks in Settings → Usage when the remaining allowance is low or exhausted, by applying the green track to native progress elements in the audited settings-row container regardless of fill state.
+- Preserve the original remaining percentages, meter dimensions, neutral green fill, and native warning/error fill colors.
+- Firefox offline simulation passed at 54%, 5%, and 0%. Live ChatGPT confirmation at the low thresholds remains pending.
+
 ## 2.0.0-beta.1 — 2026-12-30
 
 First public beta, rebuilt from the original Black Terminal Green userstyle and tested on Firefox.

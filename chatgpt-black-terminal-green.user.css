@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           ChatGPT - Black Terminal Green
 @namespace      https://github.com/CtrlasAltas/chatgpt-black-terminal-green
-@version        2.0.0-beta.1
+@version        2.0.0-beta.2
 @description    Pure black and muted terminal-green theme for ChatGPT, designed for Stylus on Firefox.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/chatgpt-black-terminal-green
@@ -17,7 +17,7 @@
     /*
     ======================================================================
      CHATGPT — BLACK TERMINAL GREEN
-     Version: 2.0 Beta 1 | 2026-12-30
+     Version: 2.0 Beta 2 | 2026-12-30
      Foundation rebuilt for the signed-in Firefox ChatGPT interface.
      Based on native CSS audit v1.0 and styled focused audits v1.1–v1.3.
      Focused audits: v1.1–v1.3, up to 45 readable stylesheets / 27,278 CSS rules.
@@ -490,14 +490,13 @@
         border-color: var(--btg-border) !important;
     }
 
-    /* 09 — NATIVE NEUTRAL PROGRESS METERS (Firefox)
-       Alpha 4: both Usage meters are native <progress> elements. The
-       focused audit found a #E6E6E6 host background (unfilled track)
-       and the already-green ::-moz-progress-bar neutral-solid fill.
-       Limit the correction to the verified neutral progress utility;
-       do not change values, widths, height, animations, or semantic
-       progress bars that use a different color. Appearance:none lets
-       Firefox paint the author-supplied track and fill. */
+    /* 09 — NATIVE PROGRESS METERS (Firefox)
+       A settings metering row may change the fill utility as its value
+       becomes low or exhausted. The audited settings-row container
+       identifies native meters independently of this changing state.
+       Theme the unfilled track for settings meters and the known neutral
+       utility elsewhere. Preserve non-neutral (warning/error) fills. */
+    [class~="@container/settings-row"] progress,
     progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"] {
         appearance: none !important;
         background-color: var(--btg-border) !important;
@@ -556,6 +555,9 @@
      exact native utility combination and three newly targeted tokens.
      Alpha 5 checkbox and formatted-message corrections passed user review.
      Alpha 4 Usage bars and effort slider passed user testing.
+     Beta 2: extend Usage track styling to low/exhausted states.
+     Firefox offline simulation passed at 54%, 5% and 0%; live ChatGPT
+     confirmation at the low thresholds is still pending.
      Search, tooltips, summary panel, editing, code blocks, tables and
      attachments passed visual inspection. Browser-owned number-input
      spinner controls are intentionally preserved to retain increment/decrement.

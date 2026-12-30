@@ -2,7 +2,7 @@
 
 A pure-black, muted terminal-green **ChatGPT userstyle** for the **Stylus** browser extension, designed and tested on Firefox. The visual design is deliberately restrained: black surfaces, deep green message bubbles, subtle borders, and soft green text.
 
-**Current version:** 2.0 Beta 1 (`2.0.0-beta.1`) · **License:** GPL-3.0-only
+**Current version:** 2.0 Beta 2 (`2.0.0-beta.2`) · **License:** GPL-3.0-only
 
 ## Screenshot
 
@@ -48,7 +48,7 @@ The style follows the application's native CSS variables where possible, using t
 
 ## Compatibility and status
 
-Beta 1 passed hands-on visual checks in signed-in ChatGPT on Firefox, with native Dark mode selected. This is a pre-release: ChatGPT can change its markup or CSS, and less common dialogs, third-party frames, and other not-yet-tested views may retain native colors. Firefox's progress-bar pseudo-element is intentional. Other browsers and Light mode are not validated.
+Beta 1 passed hands-on visual checks in signed-in ChatGPT on Firefox, with native Dark mode selected. Beta 2 corrects the Settings → Usage meter track independently of the meter's fill color. The Firefox offline simulation passed at 54%, 5%, and 0%; live ChatGPT verification at the low thresholds is pending. This is a pre-release: ChatGPT can change its markup or CSS, and less common dialogs, third-party frames, and other not-yet-tested views may retain native colors. Firefox's progress-bar pseudo-element is intentional. Other browsers and Light mode are not validated.
 
 The text palette is intentionally dim and does not meet the usual 4.5:1 contrast target for normal text. If you need higher contrast, adjust the primary green variable in the palette or disable the style. Native number-input spinner controls, application logos, color swatches, and images are intentionally preserved.
 
