@@ -66,6 +66,10 @@ For a reproducible report, please include your Firefox and Stylus versions, the 
 
 [Report an issue](https://github.com/CtrlasAltas/chatgpt-black-terminal-green/issues) · [Release history](https://github.com/CtrlasAltas/chatgpt-black-terminal-green/releases) · [Changelog](CHANGELOG.md)
 
+## Maintenance and collection
+
+[Browse all CtrlasAltas Stylus themes](https://github.com/CtrlasAltas/stylus-themes) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+
 ## License
 
 Copyright © 2026 CtrlasAltas. Released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only).

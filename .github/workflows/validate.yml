@@ -1,0 +1,23 @@
+name: Validate UserCSS
+on:
+  push:
+    paths:
+      - 'chatgpt-black-terminal-green.user.css'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    paths:
+      - 'chatgpt-black-terminal-green.user.css'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: CtrlasAltas/stylus-themes/.github/workflows/validate-usercss.yml@1b01874fe0df362ea92b3e83868ce908afdbad7a
+    with:
+      stylesheet: 'chatgpt-black-terminal-green.user.css'
+      scopes: 'domain:chatgpt.com,domain:chat.openai.com'
+      update-url: 'https://raw.githubusercontent.com/CtrlasAltas/chatgpt-black-terminal-green/main/chatgpt-black-terminal-green.user.css'
+      stable: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
