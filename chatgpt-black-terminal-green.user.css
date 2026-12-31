@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           ChatGPT - Black Terminal Green
 @namespace      https://github.com/CtrlasAltas/chatgpt-black-terminal-green
-@version        2.0.0-beta.2
+@version        2.0.0
 @description    Pure black and muted terminal-green theme for ChatGPT, designed for Stylus on Firefox.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/chatgpt-black-terminal-green
@@ -17,7 +17,7 @@
     /*
     ======================================================================
      CHATGPT — BLACK TERMINAL GREEN
-     Version: 2.0 Beta 2 | 2026-12-30
+     Version: 2.0.0 Stable | 2026-12-31
      Foundation rebuilt for the signed-in Firefox ChatGPT interface.
      Based on native CSS audit v1.0 and styled focused audits v1.1–v1.3.
      Focused audits: v1.1–v1.3, up to 45 readable stylesheets / 27,278 CSS rules.
@@ -62,6 +62,8 @@
         /* Surfaces and shell */
         --color-surface: var(--btg-black) !important;
         --color-surface-canvas: var(--btg-black) !important;
+        --color-surface-card: var(--btg-bubble) !important;
+        --app-color-background-card: var(--btg-bubble) !important;
         --color-surface-secondary: var(--btg-black) !important;
         --color-surface-tertiary: var(--btg-bubble) !important;
         --color-surface-elevated: var(--btg-black) !important;
@@ -84,6 +86,8 @@
         --app-color-foreground-application-menu: var(--btg-text) !important;
         /* Alpha 2: current app-shell text and neutral Codex icon/description tokens. */
         --app-color-text-foreground: var(--btg-text) !important;
+        --app-color-text-foreground-secondary: var(--btg-text) !important;
+        --app-color-text-secondary: var(--btg-text) !important;
         --color-codex-description: var(--btg-text) !important;
         --color-codex-icon: var(--btg-text) !important;
         --color-text-disabled: var(--btg-muted) !important;
@@ -198,6 +202,7 @@
         --composer-background-color: var(--btg-black) !important;
         /* Alpha 2: true composer surface and native outline shadow. */
         --color-background-composer-surface: var(--btg-black) !important;
+        --color-background-composer-action-bar: var(--btg-bubble) !important;
         --elevation-composer: inset 0 0 0 1px var(--btg-border) !important;
         --elevation-composer-dark: inset 0 0 0 1px var(--btg-border) !important;
         --user-message-background-color: var(--btg-bubble) !important;
@@ -250,6 +255,8 @@
         --segmented-control-background: var(--btg-black) !important;
         --segmented-control-thumb-background: var(--btg-selected) !important;
         --segmented-control-option-highlight-background-color: var(--btg-hover) !important;
+        --color-background-segmented-selected: var(--btg-selected) !important;
+        --color-background-segmented-selected-hover: var(--btg-border) !important;
 
         /* Native compatibility aliases (observed declarations) */
         --color-token-bg-fog: var(--btg-bubble) !important;
@@ -369,15 +376,14 @@
     }
 
     /* 05 — COMPOSER
-       Alpha 2: the grey panel comes from the component-local layout fill
-       and background tokens. The audit verified data-composer-surface-variant
-       and data-composer-dark on the real surface. Target these attributes,
-       not short generated classes or unrelated form containers. */
-    [role="presentation"][data-composer-surface-variant],
-    [role="presentation"][data-composer-dark] {
+       Beta 3: native Dark CSSOM confirms four variants and a distinct
+       drag-active state. Only the normal default/opaque background needs
+       a component-local fallback. Leave native fill, translucency, blur,
+       inline no-shadow and drag state calculation intact. The elevation
+       tokens above supply the green outline for normal composer surfaces. */
+    [role="presentation"][data-composer-surface-variant="default"]:not([data-composer-drag-active]),
+    [role="presentation"][data-composer-surface-variant="opaque"]:not([data-composer-drag-active]) {
         --composer-layout-surface-background: var(--btg-black) !important;
-        --composer-layout-surface-fill: var(--btg-black) !important;
-        --composer-layout-surface-shadow: inset 0 0 0 1px var(--btg-border) !important;
     }
     /* Input stays transparent inside the native composer surface. */
     form:has(.ProseMirror) .ProseMirror,
@@ -483,44 +489,67 @@
        requires a targeted surface override in the observed interface.
        Never recolor every assistant descendant: syntax, charts, cards,
        warnings, badges and attached files must retain their own colors. */
-    main code:not(pre code) {
+    main code:not(pre code):not([data-code-block] code) {
         background-color: var(--btg-bubble) !important;
     }
     main hr {
         border-color: var(--btg-border) !important;
     }
 
-    /* 09 — NATIVE PROGRESS METERS (Firefox)
-       A settings metering row may change the fill utility as its value
-       becomes low or exhausted. The audited settings-row container
-       identifies native meters independently of this changing state.
-       Theme the unfilled track for settings meters and the known neutral
-       utility elsewhere. Preserve non-neutral (warning/error) fills. */
+    /* 09 — NATIVE PROGRESS METERS
+       Settings tracks are invariant across neutral/warning/exhausted states.
+       Override the neutral fill only; preserve warning and error fills.
+       Separate engine-specific pseudo-element rules so an unsupported
+       pseudo-element cannot invalidate another browser's selector. */
     [class~="@container/settings-row"] progress,
-    progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"] {
+    progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"],
+    progress[class~="[&::-webkit-progress-value]:bg-neutral-solid"] {
         appearance: none !important;
         background-color: var(--btg-border) !important;
     }
     progress[class~="[&::-moz-progress-bar]:bg-neutral-solid"]::-moz-progress-bar {
         background-color: var(--btg-solid) !important;
     }
+    [class~="@container/settings-row"] progress::-webkit-progress-bar,
+    progress[class~="[&::-webkit-progress-value]:bg-neutral-solid"]::-webkit-progress-bar {
+        background-color: var(--btg-border) !important;
+    }
+    progress[class~="[&::-webkit-progress-value]:bg-neutral-solid"]::-webkit-progress-value {
+        background-color: var(--btg-solid) !important;
+    }
 
     /* 10 — INTERACTIVE CHECKBOXES
-       Alpha 5: the focused audit confirmed button[role=checkbox] with
-       aria-checked and data-state. The checked background uses the raw
-       --gray-900 token (#ededed), bypassing the native checkbox tokens
-       already themed above. Unchecked and hovered borders were grey.
-       Target the accessible control state rather than a generated class.
-       The original checkmark artwork, animation, focus and sizing remain. */
-    button[role="checkbox"][aria-checked="false"] {
+       Beta 3 distinguishes the native Space soft-selection control from the
+       solid picker/interactive checkbox. Retain original SVG geometry;
+       adjust only the current-color checkmark wrapper. Leave disabled and
+       invalid controls to their native state styles and theme tokens. */
+    button[role="checkbox"][aria-checked="false"]:not(:disabled, [aria-disabled="true"], [aria-invalid="true"]) {
         border-color: var(--btg-text) !important;
     }
-    button[role="checkbox"][aria-checked="false"]:not(:disabled):not([aria-disabled="true"]):hover {
+    button[role="checkbox"][aria-checked="false"]:not(:disabled, [aria-disabled="true"], [aria-invalid="true"]):hover {
         border-color: var(--btg-solid) !important;
     }
-    button[role="checkbox"]:is([aria-checked="true"], [aria-checked="mixed"]) {
-        background-color: var(--btg-solid) !important;
-        border-color: var(--btg-solid) !important;
+    button[role="checkbox"]:is([aria-checked="true"], [aria-checked="mixed"]):not(:disabled, [aria-disabled="true"], [aria-invalid="true"]):has(> span.text-current) {
+        background-color: var(--btg-checkbox-fill, var(--btg-solid)) !important;
+        border-color: var(--btg-checkbox-border, var(--btg-solid)) !important;
+    }
+    button[role="checkbox"]:is([aria-checked="true"], [aria-checked="mixed"]):not(:disabled, [aria-disabled="true"], [aria-invalid="true"]) > span.text-current {
+        color: var(--btg-checkbox-mark, var(--btg-black)) !important;
+    }
+    /* The live Space file-list uses the checked and indeterminate soft
+       utility on its button and a text-current span for the checkmark. */
+    button[role="checkbox"]:is([class~="data-[state=checked]:bg-primary-soft"], [class~="data-[state=indeterminate]:bg-primary-soft"]) {
+        --btg-checkbox-fill: var(--btg-bubble) !important;
+        --btg-checkbox-border: var(--btg-border) !important;
+        --btg-checkbox-mark: var(--btg-action-icon) !important;
+    }
+
+    /* Native segmented selected labels on the darker selected surface.
+       Local tokens also handle the browser-specific token declaration. */
+    button.bg-segmented-selected:not(:disabled):not([aria-disabled="true"]) {
+        --color-background-segmented-selected: var(--btg-selected) !important;
+        --color-background-segmented-selected-hover: var(--btg-border) !important;
+        color: var(--btg-action-icon) !important;
     }
 
     /* 11 — OUTLINED DROPDOWN TRIGGERS
@@ -556,6 +585,11 @@
      Alpha 5 checkbox and formatted-message corrections passed user review.
      Alpha 4 Usage bars and effort slider passed user testing.
      Beta 2: extend Usage track styling to low/exhausted states.
+     Beta 3: authenticated native Dark CSSOM confirms composer variant,
+     checkbox, card and segmented control rules. Native states are retained.
+     Chromium progress pseudoelements added for neutral track/fill coverage.
+     Firefox offline regression fixture: 17/17 passed; owner approved
+     installed Firefox/Stylus visual test.
      Firefox offline simulation passed at 54%, 5% and 0%; live ChatGPT
      confirmation at the low thresholds is still pending.
      Search, tooltips, summary panel, editing, code blocks, tables and
@@ -563,9 +597,9 @@
      spinner controls are intentionally preserved to retain increment/decrement.
      Color-mode previews, actual color swatches, semantic colors, plugin
      logos, file artwork and media are preserved.
-     Beta release; not a claim of exhaustive UI coverage. Actual Library
-     view, conversation context/rename menus, further dialogs and future
-     ChatGPT interface updates still warrant testing.
+     Stable release; not a claim of exhaustive UI coverage. Less common
+     dialogs, embedded content and future ChatGPT interface updates may
+     require maintenance. Report unthemed elements and regressions.
      Do not copy opaque/generator-specific CSS classes.
     */
 }
