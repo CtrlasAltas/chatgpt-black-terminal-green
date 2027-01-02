@@ -20,3 +20,9 @@ The shared read-only Actions validation checks required UserCSS metadata, stable
 Verify the installed candidate version, unchanged namespace and stable update URL, no broad semantic color overrides, accurate changelog/README, privacy-redacted preview and maintainer approval. Compare final CSS against the tested candidate before stable promotion.
 
 Known limitation: current stable release was tested on Firefox/Stylus; live low-threshold meters, Light mode, unusual code theme combinations and uncommon states are not exhaustively tested. Report these honestly, rather than silently marking them verified.
+
+## Stable release verification
+
+Version 2.0.0 is the first stable release of the rebuilt theme. It was inspected against the authenticated ChatGPT DOM and native CSS in Chromium, including Dark mode. The tested candidate passed CSS structural and selector checks, all 17 offline Firefox regression assertions, and the maintainer's installed Firefox/Stylus visual review. The stable release preserves the candidate's tested CSS rules without changes beyond release metadata and comments.
+
+The offline meter fixture passed at 54%, 5%, and 0%, including amber and red semantic fills; live ChatGPT verification at the low thresholds remains pending. Chromium progress-meter selectors are included, but the complete installed style is validated on Firefox, not Chromium. Native Dark mode is recommended; Light mode, separate code-theme combinations, uncommon or rarely reached states, and cross-origin embedded content are not exhaustively tested. Some Firefox-owned controls and OS/browser dialogs cannot be reliably themed by Stylus.
